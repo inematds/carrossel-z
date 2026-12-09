@@ -74,14 +74,26 @@ body{font-family:'Open Sans','Inter','DejaVu Sans',sans-serif;color:#0c0c10}
 # O Chromium avalia o espaço com as fontes realmente disponíveis na máquina.
 CHECAR_LAYOUT = """<script>
 const slide = document.querySelector('.s');
-const area = slide.getBoundingClientRect();
-const blocos = slide.querySelectorAll('.manchete,.titulo,.texto,.evidencia,.frase,.chamada');
-const cortado = slide.scrollHeight > slide.clientHeight || slide.scrollWidth > slide.clientWidth
-  || [...blocos].some(bloco => {
-    const caixa = bloco.getBoundingClientRect();
-    return caixa.left < area.left || caixa.top < area.top || caixa.right > area.right || caixa.bottom > area.bottom;
-  });
-document.body.dataset.layout = cortado ? 'cortado' : 'ok';
+for (const fundo of slide.querySelectorAll('.fundo,.foto,.foto-autor')) {
+  const imagem = new Image();
+  imagem.hidden = true;
+  imagem.src = fundo.style.backgroundImage.slice(5, -2);
+  document.body.append(imagem);
+}
+window.addEventListener('load', () => {
+  if ([...document.images].some(imagem => !imagem.naturalWidth)) {
+    document.body.dataset.layout = 'imagem-invalida';
+    return;
+  }
+  const area = slide.getBoundingClientRect();
+  const blocos = slide.querySelectorAll('.manchete,.titulo,.texto,.evidencia,.frase,.chamada');
+  const cortado = slide.scrollHeight > slide.clientHeight || slide.scrollWidth > slide.clientWidth
+    || [...blocos].some(bloco => {
+      const caixa = bloco.getBoundingClientRect();
+      return caixa.left < area.left || caixa.top < area.top || caixa.right > area.right || caixa.bottom > area.bottom;
+    });
+  document.body.dataset.layout = cortado ? 'cortado' : 'ok';
+});
 </script>"""
 
 
@@ -242,6 +254,8 @@ def renderizar(out, documentos, legenda, chrome):
             if resultado.returncode or not png.is_file():
                 detalhe = resultado.stderr.decode(errors="replace").strip().splitlines()
                 raise ValueError(f"falha ao renderizar o slide {i}" + (f": {detalhe[-1]}" if detalhe else ""))
+            if b'<body data-layout="imagem-invalida">' in resultado.stdout:
+                raise ValueError(f"slide {i}: Chromium não conseguiu abrir uma imagem")
             if b'<body data-layout="ok">' not in resultado.stdout:
                 raise ValueError(f"slide {i}: conteúdo cortado ou layout indisponível. Encurte o texto ou divida o slide.")
             with png.open("rb") as imagem:
