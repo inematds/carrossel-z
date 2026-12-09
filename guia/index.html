@@ -24,7 +24,7 @@ nav{min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}nav 
 .languages{display:flex;gap:12px;margin-inline-start:auto}.languages a:not([aria-current]),.links a{color:var(--mut)}.links{display:flex;gap:14px;margin-inline:auto}
 button,.button{font:700 .95rem/1.25 Sora,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 15px;border-radius:10px;text-decoration:none;cursor:pointer;display:inline-block}
 .primary{background:var(--amb);border-color:var(--amb);color:var(--ink)}.hero{padding:56px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 52px;align-items:start}
-.hero .f2{align-self:start}.hero .f1 img{aspect-ratio:16/9;object-fit:cover}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:14px}
+.hero .f2{align-self:start}.hero .f1{position:relative}.hero .f1 a::after{content:"";position:absolute;inset:0}figure{margin:0}.hero figcaption{margin-top:8px;font-size:.9rem}img{display:block;width:100%;height:auto;border-radius:14px}
 h1,h2,h3,.label{font-family:Sora,system-ui,sans-serif;line-height:1.15}h1{margin:0 0 18px}.name{display:block;color:var(--accent-text);font-size:clamp(2rem,4.5vw,3.6rem);letter-spacing:-.05em;margin-bottom:12px}
 .manchete{display:block;font-size:clamp(1.55rem,3.2vw,2.5rem);letter-spacing:-.045em}.l{display:block}.l:last-child{color:var(--accent-text)}
 h2{font-size:clamp(1.6rem,3.5vw,2.65rem);margin:0 0 16px;letter-spacing:-.035em}h3{margin:0 0 8px}p{max-width:70ch;color:var(--mut);margin:0 0 16px}
@@ -62,7 +62,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
       <div class="actions"><a class="button primary" href="#comecar">Copiar o pedido e começar</a><a class="button" href="#exemplo">Ver os 7 slides</a></div>
       <ul class="facts"><li>Kit gratuito</li><li>Formato 4:5</li><li>PNG e legenda</li></ul>
     </div>
-    <figure class="f1"><img src="assets/hero.jpg" alt="Três cartões de um carrossel" width="1200" height="675"></figure>
+    <figure class="f1"><img src="assets/hero.jpg" alt="Slides do carrossel de exemplo: a IA confirma o agendamento, o horário está vazio e depois o evento aparece na agenda." width="1200" height="505"><figcaption><a href="#exemplo">Confirmação, agenda vazia e evento registrado. Veja os 7 slides do exemplo.</a></figcaption></figure>
   </header>
   <section id="resumo">
     <p class="label">Em uma frase</p>
