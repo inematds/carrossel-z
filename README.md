@@ -1,15 +1,23 @@
 # Carrossel Z
 
-[Guia](https://inematds.github.io/carrossel-z/guia/) · [English](README.en.md) · [Español](README.es.md)
+[![Carrossel Z](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-z/guia/)
 
-Um kit para transformar um assunto em carrossel editorial 4:5. A capa abre uma pergunta, o roteiro traz os elementos para respondê-la e o fecho entrega a resposta. O motor local lê JSON e exporta PNGs de 1080 × 1350 px e uma legenda.
+**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
+
+[Copiar o pedido e começar](https://inematds.github.io/carrossel-z/guia/#comecar) · [Ver os 7 slides](https://inematds.github.io/carrossel-z/guia/#exemplo) · [Playbook de implementação](PLAYBOOK.md)
+
+## O que é
+
+Você escolhe uma ideia e usa a IA para escrever um carrossel que responde à pergunta da capa. O kit traz um pedido reutilizável, uma skill para Codex e Claude Code e um motor local para exportar slides de 1080 × 1350 pixels e a legenda.
+
+<!-- VIDEO: inserir o link do explicativo quando publicado. -->
 
 ## O processo, do início ao fim
 
-1. **Escrever com qualquer IA.** Cole o [prompt do kit](kit/carrossel-z/PROMPT.md) no chat, informe o tema e salve o JSON devolvido como `roteiro.json`. Com Codex ou Claude Code, use a skill abaixo para automatizar também a renderização.
-2. **Preparar os visuais.** Se houver imagens, salve-as ao lado do roteiro e use caminhos relativos. O painel `evidencia` incorpora comparações ou registros em texto. O caso incluído de agendamento é identificado como simulação.
-3. **Validar e gerar com o motor.** Rode os dois comandos abaixo a partir da raiz do projeto.
-4. **Conferir antes de publicar.** Leia os PNGs no tamanho do celular, confirme as alegações e revise o enquadramento das artes.
+1. **Você e a IA** · **Escrever com qualquer IA.** Cole o [prompt do kit](kit/carrossel-z/PROMPT.md) no chat, informe o tema e salve o JSON devolvido como `roteiro.json`. Com Codex ou Claude Code, use a skill abaixo para automatizar também a renderização.
+2. **Você** · **Preparar os visuais.** Se houver imagens, salve-as ao lado do roteiro e use caminhos relativos. O painel `evidencia` incorpora comparações ou registros em texto. O caso incluído de agendamento é identificado como simulação.
+3. **O motor** · **Validar e gerar com o motor.** Rode os dois comandos abaixo a partir da raiz do projeto.
+4. **Você** · **Conferir antes de publicar.** Leia os PNGs no tamanho do celular, confirme as alegações e revise o enquadramento das artes.
 
 ```sh
 python3 motor/carrossel.py roteiro.json --validar
@@ -18,7 +26,7 @@ python3 motor/carrossel.py roteiro.json --out ./meu-carrossel
 
 **Requisitos:** Python 3.8+ e Chromium ou Chrome para renderizar. O motor também detecta o Chromium instalado pelo Playwright. A validação roda sem navegador. O motor funciona localmente sem API. O chat ou agente que escreve o roteiro é escolhido por você.
 
-## Automatizar com uma skill
+## Instalação técnica
 
 Com o repositório clonado, rode a linha correspondente ao seu agente a partir da raiz. Reinicie a sessão para carregar a skill.
 

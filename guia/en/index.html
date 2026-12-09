@@ -3,65 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carrossel Z — From Topic to Slides</title>
-  <meta name="description" content="Create a carousel with any AI. Use the free prompt, install the skill, or export your own 4:5 slides.">
+  <title>Carrossel Z — From topic to slides</title>
+  <meta name="description" content="Use Carrossel Z with the AI chat you already have to write a carousel that gives readers a reason to keep swiping.">
+  <meta property="og:title" content="Carrossel Z — From topic to slides">
+  <meta property="og:description" content="Use Carrossel Z with the AI chat you already have to write a carousel that gives readers a reason to keep swiping.">
+  <meta property="og:image" content="https://inematds.github.io/carrossel-z/guia/assets/banner.jpg">
+  <link rel="canonical" href="https://inematds.github.io/carrossel-z/guia/en/">
   <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/carrossel-z/guia/">
   <link rel="alternate" hreflang="en" href="https://inematds.github.io/carrossel-z/guia/en/">
   <link rel="alternate" hreflang="es" href="https://inematds.github.io/carrossel-z/guia/es/">
+  <link rel="alternate" hreflang="x-default" href="https://inematds.github.io/carrossel-z/guia/">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap">
   <style>
-    :root{color-scheme:dark;--bg:#0c0c10;--panel:#16161e;--line:#303039;--accent:#facc15;--text:#f3f2ee;--muted:#bbbcc7}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.58 Inter,system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    .page{width:min(1120px,100% - 40px);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none}.langs{display:flex;gap:15px;color:var(--muted)}.langs [aria-current]{color:var(--accent);font-weight:700}
-    header{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:58px 0 46px}h1,h2,h3{line-height:1.12;font-family:Sora,Inter,system-ui,sans-serif}h1{font-size:clamp(36px,5.1vw,65px);letter-spacing:-.045em;margin:0 0 20px}h2{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.035em;margin:0 0 16px}h3{font-size:21px;margin:0 0 9px}p{margin:0 0 16px;color:var(--muted)}img{display:block;width:100%;height:auto}.capa{border-radius:14px;border:1px solid var(--line)}section{border-top:1px solid var(--line);padding:40px 0}
-    .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.botao{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}.principal{background:var(--accent);border-color:var(--accent);color:#171103}.arcos,.formas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.arcos article,.formas article{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.arcos p,.formas p{margin-bottom:0}.formas a{display:inline-block;margin-top:14px}
-    .slides{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.slides a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden}.slides img{aspect-ratio:4/5;background:var(--panel)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}[hidden]{display:none}
-    @media(max-width:800px){header{grid-template-columns:1fr;gap:24px;padding:35px 0}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}.arcos,.formas{grid-template-columns:1fr}}
-    @media(max-width:440px){.page{width:calc(100% - 28px)}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{color-scheme:dark;--bg:#0c0c10;--card:#16161e;--line:#303039;--text:#e9e9ee;--mut:#b3b3bf;--amb:#facc15;--accent-text:#facc15;--ink:#1a1206;--sky:#38bdf8;--pro:#cbd5e1}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7f9;--card:#fff;--line:#d6d8e1;--text:#1a1a22;--mut:#52525d;--accent-text:#854d0e;--sky:#0369a1;--pro:#92400e}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:1rem/1.65 Inter,system-ui,sans-serif}
+a{color:var(--accent-text);text-underline-offset:.2em}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent-text);outline-offset:4px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}.bar{border-bottom:1px solid var(--line)}
+nav{min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}nav a{font-weight:700;text-decoration:none}nav .club{color:var(--sky)}nav .pro{color:var(--pro)}
+.languages{display:flex;gap:12px;margin-inline-start:auto}.languages a:not([aria-current]),.links a{color:var(--mut)}.links{display:flex;gap:14px;margin-inline:auto}
+button,.button{font:700 .95rem/1.25 Sora,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 15px;border-radius:10px;text-decoration:none;cursor:pointer;display:inline-block}
+.primary{background:var(--amb);border-color:var(--amb);color:var(--ink)}.hero{padding:56px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 52px;align-items:start}
+.hero .f2{align-self:start}.hero .f1 img{aspect-ratio:16/9;object-fit:cover}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:14px}
+h1,h2,h3,.label{font-family:Sora,system-ui,sans-serif;line-height:1.15}h1{margin:0 0 18px}.name{display:block;color:var(--accent-text);font-size:clamp(2rem,4.5vw,3.6rem);letter-spacing:-.05em;margin-bottom:12px}
+.manchete{display:block;font-size:clamp(1.55rem,3.2vw,2.5rem);letter-spacing:-.045em}.l{display:block}.l:last-child{color:var(--accent-text)}
+h2{font-size:clamp(1.6rem,3.5vw,2.65rem);margin:0 0 16px;letter-spacing:-.035em}h3{margin:0 0 8px}p{max-width:70ch;color:var(--mut);margin:0 0 16px}
+section{padding:42px 0;border-top:1px solid var(--line)}.label{display:inline-block;margin:0 0 14px;padding-bottom:8px;color:var(--accent-text);border-bottom:2px solid var(--amb);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.actions,.facts{display:flex;flex-wrap:wrap;gap:12px}.facts{padding:0;list-style:none;color:var(--mut);font-size:.9rem}.facts li::before{content:'✓ ';color:var(--accent-text)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card,details{background:var(--card);padding:20px;border:1px solid var(--line);border-radius:14px}.card p,details p{margin-bottom:0}
+.steps{list-style:none;padding:0}.steps li{display:grid;grid-template-columns:3rem 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.steps strong{color:var(--accent-text)}.steps small{color:var(--mut);display:block;margin-top:4px}.steps p{margin:4px 0 0}
+.grade{max-width:860px;margin:0 auto 28px}.story{display:grid;grid-template-columns:1fr 1.45fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}.sequence{color:var(--accent-text);font-weight:700}.table{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+textarea{display:block;width:min(100%,74ch);min-height:9rem;resize:vertical;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;margin-bottom:12px}
+.resources{display:flex;flex-wrap:wrap;gap:10px 20px;padding:0;list-style:none}.slides{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.slides a{border-radius:14px;border:1px solid var(--line)}
+details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}.foot{border-top:1px solid var(--line);padding:24px 0}
+@media(max-width:850px){.links{display:none}.hero{gap:20px 32px}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:660px){.wrap{width:calc(100% - 32px)}nav{gap:8px;padding:8px 0}.languages{gap:9px}.hero{grid-template-columns:1fr;padding:32px 0}.hero .actions-block{grid-row:2}.cards,.story{grid-template-columns:1fr}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:30px 0}}
   </style>
 </head>
 <body>
-<div class="page">
-  <nav aria-label="Main navigation"><a href="https://inema.club">INEMA.CLUB</a><div class="langs"><a href="../">PT</a><a href="./" aria-current="page">EN</a><a href="../es/">ES</a></div></nav>
-  <header id="resumo">
-    <div>
-      <h1>Your carousel opens with a question and ends with the answer.</h1>
-      <p>With Carrossel Z, your AI turns a topic into a script that unfolds one slide at a time. Paste the prompt into your chat or use the skill to generate the script, 4:5 PNGs, and caption in one session.</p>
-      <div class="acoes"><a class="botao principal" href="#kit">Use the free kit</a><a class="botao" href="#exemplo">View the example</a></div>
-    </div>
-    <img class="capa" src="../../exemplos/assets/carrossel-z-capa.jpg" width="1672" height="941" alt="Carrossel Z with glass cards and a highlighted calendar time slot">
-  </header>
-  <section id="video" hidden><!-- VIDEO: Publish the explainer in this section when it becomes available. --></section>
-  <section id="exemplo">
-    <h2>The AI booked it for 2 p.m. Where’s the event?</h2>
-    <p>This seven-slide simulation starts with a confirmation in the chat and an empty calendar slot. It revisits the case at the end with a record you could verify. The example slides are in Portuguese. Select a slide to open its PNG.</p>
-    <div class="slides">
-      <a href="../../saida/exemplo-inema/slide-01.png"><img src="../../saida/exemplo-inema/slide-01.png" loading="lazy" width="1080" height="1350" alt="Cover showing the AI saying the event was scheduled"></a>
-      <a href="../../saida/exemplo-inema/slide-02.png"><img src="../../saida/exemplo-inema/slide-02.png" loading="lazy" width="1080" height="1350" alt="The scheduling request"></a>
-      <a href="../../saida/exemplo-inema/slide-03.png"><img src="../../saida/exemplo-inema/slide-03.png" loading="lazy" width="1080" height="1350" alt="The empty calendar time slot"></a>
-      <a href="../../saida/exemplo-inema/slide-04.png"><img src="../../saida/exemplo-inema/slide-04.png" loading="lazy" width="1080" height="1350" alt="The prompt asking for the event record"></a>
-      <a href="../../saida/exemplo-inema/slide-05.png"><img src="../../saida/exemplo-inema/slide-05.png" loading="lazy" width="1080" height="1350" alt="The event appears on the team calendar"></a>
-      <a href="../../saida/exemplo-inema/slide-06.png"><img src="../../saida/exemplo-inema/slide-06.png" loading="lazy" width="1080" height="1350" alt="Closing slide showing how to verify the confirmation"></a>
-      <a href="../../saida/exemplo-inema/slide-07.png"><img src="../../saida/exemplo-inema/slide-07.png" loading="lazy" width="1080" height="1350" alt="The example’s final call to action"></a>
-    </div>
-  </section>
-  <section id="roadmap">
-    <h2>Choose how to tell your story</h2>
-    <div class="arcos">
-      <article><h3>Revisit a hypothesis</h3><p>Present the new fact and show how it changes your understanding of what happened.</p></article>
-      <article><h3>Show a case</h3><p>Compare what you expected with what happened and draw a practical takeaway.</p></article>
-      <article><h3>Explain a behavior</h3><p>Start with a familiar question and build your answer with explanations and examples.</p></article>
-    </div>
-  </section>
-  <section id="kit">
-    <h2>Use the AI you already have</h2>
-    <div class="formas">
-      <article><h3>In any AI chat</h3><p>Paste the prompt, provide a topic, and pass the resulting JSON to the engine.</p><a href="../../kit/carrossel-z/PROMPT.md">Open the prompt (Portuguese)</a></article>
-      <article><h3>In Codex or Claude Code</h3><p>Install the skill and ask for a carousel. The agent can write, render, and review it in one session.</p><a href="https://github.com/inematds/carrossel-z/blob/main/README.en.md#automate-with-a-skill">Install the skill</a></article>
-      <article><h3>In the terminal</h3><p>Validate a saved script and export the slides and caption with Python and Chromium.</p><a href="https://github.com/inematds/carrossel-z/blob/main/PLAYBOOK.md">Read the playbook (Portuguese)</a></article>
-    </div>
-  </section>
-  <footer>Carrossel Z · <a href="https://inema.club">Free at inema.club</a> · <a href="https://github.com/inematds/carrossel-z">Project repository</a></footer>
+<div class="bar">
+  <nav class="wrap">
+    <a href="#top">Carrossel Z</a>
+    <a class="club" href="https://inema.club">INEMA.CLUB</a>
+    <a class="pro" href="https://inema.pro">PRO</a>
+    <div class="links"><a href="#roadmap">The 3 approaches</a><a href="#comecar">Try it</a><a href="#exemplo">See all 7 slides</a></div>
+    <div class="languages"><a href="../" lang="pt-BR">PT</a><a href="../en/" lang="en" aria-current="page">EN</a><a href="../es/" lang="es">ES</a></div>
+    <button type="button" id="theme" aria-pressed="false">Light theme</button>
+  </nav>
 </div>
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <h1><span class="name">Carrossel Z</span><span class="manchete"><span class="l">Your cover asks a question.</span><span class="l">Each slide adds a clue.</span><span class="l">The ending answers it.</span></span></h1>
+      <p>Use Carrossel Z with the AI chat you already have to write a carousel that gives readers a reason to keep swiping.</p>
+    </div>
+    <figure class="f2"><img src="../assets/banner.jpg" alt="Carrossel Z" width="1400" height="788"></figure>
+    <div class="actions-block">
+      <div class="actions"><a class="button primary" href="#comecar">Copy the request and start</a><a class="button" href="#exemplo">See all 7 slides</a></div>
+      <ul class="facts"><li>Free kit</li><li>4:5 format</li><li>PNG and caption</li></ul>
+    </div>
+    <figure class="f1"><img src="../assets/hero.jpg" alt="Three carousel cards" width="1200" height="675"></figure>
+  </header>
+  <section id="resumo">
+    <p class="label">In one sentence</p>
+    <h2>From the opening question to the answer</h2>
+    <p>Choose an idea and use AI to write a carousel that answers the question on the cover. The kit includes a reusable prompt, a skill for Codex and Claude Code, and a local renderer that exports 1080 × 1350 pixel slides and a caption.</p>
+  </section>
+  <section id="quem">
+    <p class="label">Who it’s for</p>
+    <h2>It’s for you if…</h2>
+    <div class="cards">
+      <article class="card"><h3>You create content</h3><p>Paste the request into your chat to turn a topic into slides that move the story forward.</p></article>
+      <article class="card"><h3>You make carousels regularly</h3><p>Use the kit’s extension to draft the script and export the images in one session.</p></article>
+    </div>
+  </section>
+  <section id="passos">
+    <figure class="grade"><img src="../assets/banner-grade-en.jpg" alt="Topic, Question, Script, Evidence, Answer, Export" width="1400" height="788" loading="lazy"></figure>
+    <p class="label">How it works</p>
+    <h2>From idea to files in 3 steps</h2>
+    <ol class="steps">
+      <li><strong>01</strong><div><h3>Pick the opening question</h3><small>You</small><p>Give readers a reason to keep swiping to the answer.</p></div></li>
+      <li><strong>02</strong><div><h3>Write the script slide by slide</h3><small>AI</small><p>Each slide adds a fact, comparison, or explanation.</p></div></li>
+      <li><strong>03</strong><div><h3>Export and review</h3><small>The renderer</small><p>The renderer checks the script and exports PNGs and a caption for you to review.</p></div></li>
+    </ol>
+  </section>
+  <section id="jeitos">
+    <div id="roadmap"><p class="label">The 3 approaches</p>
+    <h2>Choose how to tell your story</h2></div>
+    <article class="story"><div class="sequence">Assumption → new fact → conclusion</div><div><h3>Rethink an assumption</h3><p>You thought the bill was right. The statement showed an extra charge.</p></div></article>
+    <article class="story"><div class="sequence">Expectation → result → lesson</div><div><h3>Show a case</h3><p>A time slot looked booked. The calendar showed it was still open.</p></div></article>
+    <article class="story"><div class="sequence">Question → mechanism → example</div><div><h3>Explain in layers</h3><p>Onions make your eyes water. Show what they release when you slice them.</p></div></article>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Story structure</th><th scope="col">When to use it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rethink an assumption</th><td>Use it when new information changes how you read a situation.</td></tr>
+        <tr><th scope="row">Show a case</th><td>Use it when you can compare what was expected with what happened.</td></tr>
+        <tr><th scope="row">Explain in layers</th><td>Use it when readers recognize the effect and want to understand how it happens.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="importantes">
+    <p class="label">Key questions</p>
+    <h2>What to check before publishing</h2>
+    <div class="cards">
+      <article class="card"><h3>1. What if I don’t have the data yet?</h3><p>Ask for the data first, or label the case as a simulation. An invented calendar entry should carry that label on the slide itself.</p></article>
+      <article class="card"><h3>2. What happens when a slide has too much text?</h3><p>If the content doesn’t fit, the renderer identifies the slide. Shorten the copy or break the argument into two steps.</p></article>
+    </div>
+  </section>
+  <section id="precisa">
+    <p class="label">Before installing</p>
+    <h2>What you need</h2>
+    <p>To write, use an AI chat. For the program that exports the images, follow the setup instructions in the README. Check the claims and read the slides on a phone before publishing.</p>
+  </section>
+  <section id="comecar">
+    <div id="kit"><p class="label">Try it</p>
+    <h2>Paste this request into your AI chat</h2></div>
+    <p>Replace the topic and audience with your own. Use the full prompt to get a script you can feed into the renderer.</p>
+    <textarea id="pedido" aria-label="Paste this request into your AI chat" readonly>Create a 4:5 editorial carousel about [topic] for [audience]. Open with a concrete question. Use each slide to build the answer with one fact, comparison, or explanation. Close by answering the opening question and write a caption. Label any simulated example.</textarea>
+    <button class="primary" type="button" id="copy" data-copied="Request copied." data-select="Select the request to copy it.">Copy request</button>
+    <span id="copy-status" role="status"></span>
+    <ul class="resources">
+      <li><a href="https://github.com/inematds/carrossel-z/blob/main/kit/carrossel-z/PROMPT.md">Open the full prompt (Portuguese)</a></li>
+      <li><a href="https://github.com/inematds/carrossel-z">Get the kit on GitHub</a></li>
+      <li><a href="https://github.com/inematds/carrossel-z/blob/main/README.en.md#technical-installation">Read the setup instructions</a></li>
+      <li><a href="https://github.com/inematds/carrossel-z/blob/main/PLAYBOOK.md">Build from scratch with the playbook (Portuguese)</a></li>
+    </ul>
+  </section>
+  <section id="exemplo">
+    <p class="label">Example</p>
+    <h2>AI says it booked 2 p.m. Where’s the event?</h2>
+    <p>See the seven-slide simulation. The sample slides are in Portuguese. Click a slide to open its PNG.</p>
+    <div class="slides">
+      <a href="../../saida/exemplo-inema/slide-01.png"><img src="../../saida/exemplo-inema/slide-01.png" loading="lazy" width="1080" height="1350" alt="Cover: the AI says it booked the event"></a>
+      <a href="../../saida/exemplo-inema/slide-02.png"><img src="../../saida/exemplo-inema/slide-02.png" loading="lazy" width="1080" height="1350" alt="The scheduling request"></a>
+      <a href="../../saida/exemplo-inema/slide-03.png"><img src="../../saida/exemplo-inema/slide-03.png" loading="lazy" width="1080" height="1350" alt="The empty calendar slot"></a>
+      <a href="../../saida/exemplo-inema/slide-04.png"><img src="../../saida/exemplo-inema/slide-04.png" loading="lazy" width="1080" height="1350" alt="The prompt that asks for a record"></a>
+      <a href="../../saida/exemplo-inema/slide-05.png"><img src="../../saida/exemplo-inema/slide-05.png" loading="lazy" width="1080" height="1350" alt="The event appears on the team calendar"></a>
+      <a href="../../saida/exemplo-inema/slide-06.png"><img src="../../saida/exemplo-inema/slide-06.png" loading="lazy" width="1080" height="1350" alt="Closing slide: how to verify the booking"></a>
+      <a href="../../saida/exemplo-inema/slide-07.png"><img src="../../saida/exemplo-inema/slide-07.png" loading="lazy" width="1080" height="1350" alt="Final call to action"></a>
+    </div>
+  </section>
+  <!-- VIDEO: inserir a seção de vídeo explicativo quando houver um vídeo publicado neste idioma. -->
+  <section id="prova">
+    <p class="label">What was measured</p>
+    <h2>What the example exports</h2>
+    <p>Seven 1080 × 1350 pixel PNG files and one caption file. Check the sample output included in the repository.</p>
+    <a href="https://github.com/inematds/carrossel-z/tree/main/saida/exemplo-inema">See the exported files</a>
+  </section>
+  <section id="perguntas">
+    <p class="label">FAQ</p>
+    <h2>Before you start</h2>
+    <details><summary>Does it work with the AI I already use?</summary><p>Yes. The request works in an AI chat. Codex and Claude Code can use the skill to run the renderer.</p></details>
+    <details><summary>Do I need to supply images?</summary><p>Slides can use text and panels. If you want custom images, use your own and check the framing after export.</p></details>
+  </section>
+  <section>
+    <h2>What question would make you swipe to the next slide?</h2>
+    <p>Copy the free prompt at inema.club and use it in your AI chat. Run the renderer on your computer to export the images.</p>
+    <a class="button primary" href="#comecar">Copy the request and start</a>
+  </section>
+</main>
+<footer class="wrap foot">
+  <a href="https://inema.club">INEMA.CLUB</a> · <a href="https://github.com/inematds/carrossel-z">GitHub</a>
+</footer>
+<script>
+const themeButton = document.querySelector('#theme');
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(theme === 'light'));
+}
+setTheme(localStorage.getItem('carrossel-z-theme') || 'dark');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem('carrossel-z-theme', theme);
+  setTheme(theme);
+});
+const request = document.querySelector('#pedido');
+const copyButton = document.querySelector('#copy');
+copyButton.addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(request.value);
+    status.textContent = copyButton.dataset.copied;
+  } catch {
+    request.focus();
+    request.select();
+    status.textContent = copyButton.dataset.select;
+  }
+});
+</script>
 </body>
 </html>

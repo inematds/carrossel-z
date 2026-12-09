@@ -1,15 +1,23 @@
 # Carrossel Z
 
-[Guide](https://inematds.github.io/carrossel-z/guia/en/) · [PT](README.md) · [EN](README.en.md) · [ES](README.es.md)
+[![Carrossel Z](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-z/guia/en/)
 
-A kit for turning a topic into a 4:5 editorial carousel. The cover poses a question, the script builds toward the answer, and the closing slide delivers it. The local engine reads JSON and exports 1080 × 1350 px PNGs and a caption.
+**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
-## The process from start to finish
+[Copy the request and start](https://inematds.github.io/carrossel-z/guia/en/#comecar) · [See all 7 slides](https://inematds.github.io/carrossel-z/guia/en/#exemplo) · [Implementation playbook (Portuguese)](PLAYBOOK.md)
 
-1. **Write with any AI.** Paste the [kit prompt](kit/carrossel-z/PROMPT.md) into your chat, provide a topic, and save the returned JSON as `roteiro.json`. In Codex or Claude Code, use the skill below to automate rendering as well.
-2. **Prepare the visuals.** If you have images, save them alongside the script and use relative paths. The `evidencia` panel displays comparisons or records as text. The included scheduling case is labeled as a simulation.
-3. **Validate and render with the engine.** Run both commands below from the project root.
-4. **Review before publishing.** Read the PNGs at phone screen size, verify the claims, and check how the artwork is framed.
+## What it is
+
+Choose an idea and use AI to write a carousel that answers the question on the cover. The kit includes a reusable prompt, a skill for Codex and Claude Code, and a local renderer that exports 1080 × 1350 pixel slides and a caption.
+
+<!-- VIDEO: inserir o link do explicativo quando publicado. -->
+
+## The process, from start to finish
+
+1. **You and AI** · **Write with any AI.** Paste the [kit prompt](kit/carrossel-z/PROMPT.md) into your chat, provide a topic, and save the returned JSON as `roteiro.json`. In Codex or Claude Code, use the skill below to automate rendering as well.
+2. **You** · **Prepare the visuals.** If you have images, save them alongside the script and use relative paths. The `evidencia` panel displays comparisons or records as text. The included scheduling case is labeled as a simulation.
+3. **The renderer** · **Validate and render with the engine.** Run both commands below from the project root.
+4. **You** · **Review before publishing.** Read the PNGs at phone screen size, verify the claims, and check how the artwork is framed.
 
 ```sh
 python3 motor/carrossel.py roteiro.json --validar
@@ -18,7 +26,7 @@ python3 motor/carrossel.py roteiro.json --out ./meu-carrossel
 
 **Requirements** include Python 3.8+ and Chromium or Chrome for rendering. The engine also detects Chromium installed by Playwright. Validation runs without a browser. The engine runs locally without an API. You choose which chat or agent writes the script.
 
-## Automate with a skill
+## Technical installation
 
 After cloning the repository, run the commands for your agent from the project root. Restart the session to load the skill.
 
