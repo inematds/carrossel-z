@@ -3,3 +3,6 @@ embed.html
 analise/folha-*.jpg
 saida/*/*.html
 __pycache__/
+
+/ANALISE.md
+/analise/

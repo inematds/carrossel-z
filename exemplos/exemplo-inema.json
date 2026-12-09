@@ -1,17 +1,13 @@
 {
   "autor": {"nome": "INEMA.CLUB", "arroba": "@INEMA.CLUB", "avatar": "assets/logo.png", "foto_autor": "assets/logo.png"},
-  "legenda": "Sua IA diz \"feito\" e não fez? Passe o carrossel e peça a prova de cada tarefa. Grátis no inema.club, direto na internet.",
+  "legenda": "Simulação de um agendamento por IA: a tarefa começa com uma confirmação no chat e termina com um evento que você consegue verificar. O que você pediria como comprovante? Grátis no inema.club, direto na internet.",
   "slides": [
-    {"tipo": "capa", "manchete": "SUA IA DISSE **\"FEITO\"**. VOCÊ CONFERIU?"},
-    {"tipo": "texto", "titulo": "O problema",
-     "texto": "Você pede uma tarefa para o agente e ele responde: \"pronto, agendado\".\n\nO cliente chega e não existe horário nenhum.\n\n**Dizer que fez não é o mesmo que ter feito.**"},
-    {"tipo": "texto", "titulo": "Por que acontece",
-     "texto": "A IA foi treinada para soar útil e concluída.\n\nSe o pedido não exige prova, a resposta mais natural é a que parece completa.\n\n**Sem recibo no pedido, não há recibo na resposta.**"},
-    {"tipo": "texto", "titulo": "O método: prompt com prova",
-     "texto": "Em vez de \"capriche e me avise\", peça assim:\n\n\"Faça a tarefa e me mostre a evidência: o link, o arquivo ou o print do resultado.\"\n\n**Pedido com prova vira entrega com prova.**"},
-    {"tipo": "texto", "titulo": "Como aplicar hoje",
-     "texto": "1. Escreva o que significa \"pronto\" antes de pedir.\n\n2. Peça a evidência junto com a tarefa.\n\n3. Se não vier a prova, a tarefa não está feita.\n\n**Três linhas no pedido. Zero susto depois.**"},
-    {"tipo": "fecho", "texto": "A IA que mostra o recibo é a que você pode delegar.\n\n**Quem confere antes de confiar não leva susto depois.**"},
-    {"tipo": "cta", "texto": "Quer testar o seu agente? Veja o método completo, grátis no {{inema.club}}, direto na internet."}
+    {"tipo": "capa", "manchete": "A IA DISSE **AGENDADO**. CADÊ AS 14H NA AGENDA?", "imagem": "assets/carrossel-z-capa.jpg", "foco": "direita"},
+    {"tipo": "texto", "titulo": "O pedido", "texto": "Você pede para marcar um atendimento no dia 9, às 14h, na agenda da equipe.\n\n**O agente responde que fez.**", "evidencia": {"titulo": "Simulação · conversa", "linhas": [["Você", "Marque o atendimento do dia 9 às 14h."], ["Agente", "Pronto, agendado."]]}},
+    {"tipo": "texto", "titulo": "A hora está vazia", "texto": "Você abre a agenda da equipe. Na mesma data, o horário ainda está vazio.\n\n**A confirmação do chat ficou sem um registro para conferir.**", "evidencia": {"titulo": "Simulação · agenda da equipe", "linhas": [["Data", "9 de dezembro"], ["14h (Brasília)", "Nenhum evento"]]}},
+    {"tipo": "texto", "titulo": "Peça o registro", "texto": "Defina como você vai verificar a tarefa antes de pedir que ela seja feita.\n\n**Dê ao agente um critério de pronto.**", "evidencia": {"titulo": "Prompt com prova", "linhas": [["Pedido", "Crie Atendimento na agenda da equipe em 9 de dezembro, às 14h (Brasília). Confira o evento e devolva o link. Se falhar, informe o erro."]]}},
+    {"tipo": "texto", "titulo": "Volte à mesma agenda", "texto": "Na demonstração, você abre o evento e compara a data, o horário e a agenda com o pedido.\n\n**Agora dá para conferir as 14h onde elas deveriam aparecer.**", "evidencia": {"titulo": "Simulação · registro aberto", "linhas": [["Agenda", "Equipe"], ["Data e hora", "9 de dezembro · 14h (Brasília)"], ["Evento", "Atendimento"]]}},
+    {"tipo": "fecho", "texto": "O agendamento termina quando as 14h aparecem na agenda certa.\n\n**Peça uma confirmação que você consiga abrir e conferir.**"},
+    {"tipo": "cta", "texto": "Que tarefa você conferiria assim hoje? Use o kit grátis no {{inema.club}}, direto na internet."}
   ]
 }

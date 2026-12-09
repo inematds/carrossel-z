@@ -1,0 +1,3 @@
+| Data | O que quebrou | Menor correção | Prompt ou infra |
+| --- | --- | --- | --- |
+| 2026-12-09 | O motor aceitava roteiro vazio em campos obrigatórios e gerava PNG com painel cortado | Validar campos e rejeitar conteúdo fora do quadro medido no Chromium | infra |

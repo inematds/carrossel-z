@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrossel Z — From Topic to Slides</title>
+  <meta name="description" content="Create a carousel with any AI. Use the free prompt, install the skill, or export your own 4:5 slides.">
+  <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/carrossel-z/guia/">
+  <link rel="alternate" hreflang="en" href="https://inematds.github.io/carrossel-z/guia/en/">
+  <link rel="alternate" hreflang="es" href="https://inematds.github.io/carrossel-z/guia/es/">
+  <style>
+    :root{color-scheme:dark;--bg:#0c0c10;--panel:#16161e;--line:#303039;--accent:#facc15;--text:#f3f2ee;--muted:#bbbcc7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.58 Inter,system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .page{width:min(1120px,100% - 40px);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none}.langs{display:flex;gap:15px;color:var(--muted)}.langs [aria-current]{color:var(--accent);font-weight:700}
+    header{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:58px 0 46px}h1,h2,h3{line-height:1.12;font-family:Sora,Inter,system-ui,sans-serif}h1{font-size:clamp(36px,5.1vw,65px);letter-spacing:-.045em;margin:0 0 20px}h2{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.035em;margin:0 0 16px}h3{font-size:21px;margin:0 0 9px}p{margin:0 0 16px;color:var(--muted)}img{display:block;width:100%;height:auto}.capa{border-radius:14px;border:1px solid var(--line)}section{border-top:1px solid var(--line);padding:40px 0}
+    .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.botao{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}.principal{background:var(--accent);border-color:var(--accent);color:#171103}.arcos,.formas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.arcos article,.formas article{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.arcos p,.formas p{margin-bottom:0}.formas a{display:inline-block;margin-top:14px}
+    .slides{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.slides a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden}.slides img{aspect-ratio:4/5;background:var(--panel)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}[hidden]{display:none}
+    @media(max-width:800px){header{grid-template-columns:1fr;gap:24px;padding:35px 0}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}.arcos,.formas{grid-template-columns:1fr}}
+    @media(max-width:440px){.page{width:calc(100% - 28px)}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Main navigation"><a href="https://inema.club">INEMA.CLUB</a><div class="langs"><a href="../">PT</a><a href="./" aria-current="page">EN</a><a href="../es/">ES</a></div></nav>
+  <header id="resumo">
+    <div>
+      <h1>Your carousel opens with a question and ends with the answer.</h1>
+      <p>With Carrossel Z, your AI turns a topic into a script that unfolds one slide at a time. Paste the prompt into your chat or use the skill to generate the script, 4:5 PNGs, and caption in one session.</p>
+      <div class="acoes"><a class="botao principal" href="#kit">Use the free kit</a><a class="botao" href="#exemplo">View the example</a></div>
+    </div>
+    <img class="capa" src="../../exemplos/assets/carrossel-z-capa.jpg" width="1672" height="941" alt="Carrossel Z with glass cards and a highlighted calendar time slot">
+  </header>
+  <section id="video" hidden><!-- VIDEO: Publish the explainer in this section when it becomes available. --></section>
+  <section id="exemplo">
+    <h2>The AI booked it for 2 p.m. Where’s the event?</h2>
+    <p>This seven-slide simulation starts with a confirmation in the chat and an empty calendar slot. It revisits the case at the end with a record you could verify. The example slides are in Portuguese. Select a slide to open its PNG.</p>
+    <div class="slides">
+      <a href="../../saida/exemplo-inema/slide-01.png"><img src="../../saida/exemplo-inema/slide-01.png" loading="lazy" width="1080" height="1350" alt="Cover showing the AI saying the event was scheduled"></a>
+      <a href="../../saida/exemplo-inema/slide-02.png"><img src="../../saida/exemplo-inema/slide-02.png" loading="lazy" width="1080" height="1350" alt="The scheduling request"></a>
+      <a href="../../saida/exemplo-inema/slide-03.png"><img src="../../saida/exemplo-inema/slide-03.png" loading="lazy" width="1080" height="1350" alt="The empty calendar time slot"></a>
+      <a href="../../saida/exemplo-inema/slide-04.png"><img src="../../saida/exemplo-inema/slide-04.png" loading="lazy" width="1080" height="1350" alt="The prompt asking for the event record"></a>
+      <a href="../../saida/exemplo-inema/slide-05.png"><img src="../../saida/exemplo-inema/slide-05.png" loading="lazy" width="1080" height="1350" alt="The event appears on the team calendar"></a>
+      <a href="../../saida/exemplo-inema/slide-06.png"><img src="../../saida/exemplo-inema/slide-06.png" loading="lazy" width="1080" height="1350" alt="Closing slide showing how to verify the confirmation"></a>
+      <a href="../../saida/exemplo-inema/slide-07.png"><img src="../../saida/exemplo-inema/slide-07.png" loading="lazy" width="1080" height="1350" alt="The example’s final call to action"></a>
+    </div>
+  </section>
+  <section id="roadmap">
+    <h2>Choose how to tell your story</h2>
+    <div class="arcos">
+      <article><h3>Revisit a hypothesis</h3><p>Present the new fact and show how it changes your understanding of what happened.</p></article>
+      <article><h3>Show a case</h3><p>Compare what you expected with what happened and draw a practical takeaway.</p></article>
+      <article><h3>Explain a behavior</h3><p>Start with a familiar question and build your answer with explanations and examples.</p></article>
+    </div>
+  </section>
+  <section id="kit">
+    <h2>Use the AI you already have</h2>
+    <div class="formas">
+      <article><h3>In any AI chat</h3><p>Paste the prompt, provide a topic, and pass the resulting JSON to the engine.</p><a href="../../kit/carrossel-z/PROMPT.md">Open the prompt (Portuguese)</a></article>
+      <article><h3>In Codex or Claude Code</h3><p>Install the skill and ask for a carousel. The agent can write, render, and review it in one session.</p><a href="https://github.com/inematds/carrossel-z/blob/main/README.en.md#automate-with-a-skill">Install the skill</a></article>
+      <article><h3>In the terminal</h3><p>Validate a saved script and export the slides and caption with Python and Chromium.</p><a href="https://github.com/inematds/carrossel-z/blob/main/PLAYBOOK.md">Read the playbook (Portuguese)</a></article>
+    </div>
+  </section>
+  <footer>Carrossel Z · <a href="https://inema.club">Free at inema.club</a> · <a href="https://github.com/inematds/carrossel-z">Project repository</a></footer>
+</div>
+</body>
+</html>

@@ -1,19 +1,67 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>carrossel-z: carrossel pronto a partir de um roteiro</title>
-<style>:root{--y:#FACC15;--k:#0c0c10}body{margin:0;font:18px/1.6 Inter,system-ui,sans-serif;color:var(--k);background:#fff}
-header{background:var(--k);color:#fff;padding:64px 24px}main,.w{max-width:960px;margin:auto;padding:0 24px}
-h1{font:800 clamp(30px,5vw,52px)/1.1 Sora,Montserrat,sans-serif;margin:0 0 16px}h1 span{color:var(--y)}h2{font:800 28px Sora,Montserrat,sans-serif;margin-top:48px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.g img{width:100%;border-radius:12px;border:1px solid #ddd}
-code,pre{background:#f4f4f5;border-radius:10px}pre{padding:16px;overflow:auto;white-space:pre-wrap}code{padding:2px 6px}a{color:#854d0e}footer{padding:40px 24px;text-align:center;color:#555}</style></head><body>
-<header><div class="w"><h1>Seu carrossel pronto em <span>1 minuto</span>, sem pagar ferramenta.</h1>
-<p>Escreva o roteiro, rode um comando e receba os slides em PNG, prontos para Instagram, LinkedIn e Telegram. Grátis no inema.club, direto na internet.</p></div></header>
-<main>
-<h2>Como fica</h2><div class="g"><img src="assets/slide-01.png" alt="capa"><img src="assets/slide-02.png" alt="texto"><img src="assets/slide-04.png" alt="método"><img src="assets/slide-06.png" alt="fecho"><img src="assets/slide-07.png" alt="chamada final"></div>
-<h2>Como usar</h2>
-<p>Cole este pedido no Claude Code ou no Codex:</p>
-<pre>Analise o projeto https://github.com/inematds/carrossel-z e faça um carrossel sobre &lt;seu tema&gt; usando o motor.</pre>
-<h2>O que o motor faz</h2>
-<p>Cada slide tem uma ideia, um título curto e uma frase final em negrito. A estrutura é: capa, slides de texto, fecho e chamada. Você escolhe as imagens e o perfil; o motor cuida do layout 4:5.</p>
-<h2>Cuidados</h2>
-<p>O motor não confere fatos: números e pessoas reais precisam de fonte. Use só imagens com direito de uso.</p>
-</main><footer>INEMA.CLUB · <a href="https://github.com/inematds/carrossel-z">código no GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrossel Z — Do tema aos slides</title>
+  <meta name="description" content="Crie um carrossel com qualquer IA. Use o prompt gratuito, instale a skill ou exporte seus próprios slides 4:5.">
+  <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/carrossel-z/guia/">
+  <link rel="alternate" hreflang="en" href="https://inematds.github.io/carrossel-z/guia/en/">
+  <link rel="alternate" hreflang="es" href="https://inematds.github.io/carrossel-z/guia/es/">
+  <style>
+    :root{color-scheme:dark;--bg:#0c0c10;--panel:#16161e;--line:#303039;--accent:#facc15;--text:#f3f2ee;--muted:#bbbcc7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.58 Inter,system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .page{width:min(1120px,100% - 40px);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none}.langs{display:flex;gap:15px;color:var(--muted)}.langs [aria-current]{color:var(--accent);font-weight:700}
+    header{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:58px 0 46px}h1,h2,h3{line-height:1.12;font-family:Sora,Inter,system-ui,sans-serif}h1{font-size:clamp(36px,5.1vw,65px);letter-spacing:-.045em;margin:0 0 20px}h2{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.035em;margin:0 0 16px}h3{font-size:21px;margin:0 0 9px}p{margin:0 0 16px;color:var(--muted)}img{display:block;width:100%;height:auto}.capa{border-radius:14px;border:1px solid var(--line)}section{border-top:1px solid var(--line);padding:40px 0}
+    .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.botao{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}.principal{background:var(--accent);border-color:var(--accent);color:#171103}.arcos,.formas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.arcos article,.formas article{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.arcos p,.formas p{margin-bottom:0}.formas a{display:inline-block;margin-top:14px}
+    .slides{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.slides a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden}.slides img{aspect-ratio:4/5;background:var(--panel)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}[hidden]{display:none}
+    @media(max-width:800px){header{grid-template-columns:1fr;gap:24px;padding:35px 0}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}.arcos,.formas{grid-template-columns:1fr}}
+    @media(max-width:440px){.page{width:calc(100% - 28px)}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Navegação principal"><a href="https://inema.club">INEMA.CLUB</a><div class="langs"><a href="./" aria-current="page">PT</a><a href="en/">EN</a><a href="es/">ES</a></div></nav>
+  <header id="resumo">
+    <div>
+      <h1>Seu carrossel abre uma pergunta. O final entrega a resposta.</h1>
+      <p>Com o Carrossel Z, sua IA transforma um tema em um roteiro que avança a cada slide. Leve o prompt para seu chat ou use a skill para gerar o roteiro, os PNGs 4:5 e a legenda na mesma sessão.</p>
+      <div class="acoes"><a class="botao principal" href="#kit">Usar o kit gratuito</a><a class="botao" href="#exemplo">Ver o exemplo</a></div>
+    </div>
+    <img class="capa" src="../exemplos/assets/carrossel-z-capa.jpg" width="1672" height="941" alt="Carrossel Z, com cartões de vidro e um horário de agenda destacado">
+  </header>
+  <section id="video" hidden><!-- VIDEO: publicar o explicativo nesta seção quando estiver disponível. --></section>
+  <section id="exemplo">
+    <h2>A IA marcou as 14h. Cadê o evento?</h2>
+    <p>Veja uma simulação em sete slides: a confirmação chega no chat, a agenda está vazia e o caso volta no final com um registro que você poderia conferir. Selecione um slide para abrir o PNG.</p>
+    <div class="slides">
+      <a href="../saida/exemplo-inema/slide-01.png"><img src="../saida/exemplo-inema/slide-01.png" loading="lazy" width="1080" height="1350" alt="Capa: a IA disse agendado"></a>
+      <a href="../saida/exemplo-inema/slide-02.png"><img src="../saida/exemplo-inema/slide-02.png" loading="lazy" width="1080" height="1350" alt="O pedido de agendamento"></a>
+      <a href="../saida/exemplo-inema/slide-03.png"><img src="../saida/exemplo-inema/slide-03.png" loading="lazy" width="1080" height="1350" alt="O horário vazio na agenda"></a>
+      <a href="../saida/exemplo-inema/slide-04.png"><img src="../saida/exemplo-inema/slide-04.png" loading="lazy" width="1080" height="1350" alt="O prompt que pede o registro"></a>
+      <a href="../saida/exemplo-inema/slide-05.png"><img src="../saida/exemplo-inema/slide-05.png" loading="lazy" width="1080" height="1350" alt="O evento aparece na agenda da equipe"></a>
+      <a href="../saida/exemplo-inema/slide-06.png"><img src="../saida/exemplo-inema/slide-06.png" loading="lazy" width="1080" height="1350" alt="Fecho: como conferir a confirmação"></a>
+      <a href="../saida/exemplo-inema/slide-07.png"><img src="../saida/exemplo-inema/slide-07.png" loading="lazy" width="1080" height="1350" alt="Chamada final do exemplo"></a>
+    </div>
+  </section>
+  <section id="roadmap">
+    <h2>Escolha como contar sua ideia</h2>
+    <div class="arcos">
+      <article><h3>Revise uma hipótese</h3><p>Mostre o fato novo e como ele muda a leitura do que aconteceu.</p></article>
+      <article><h3>Mostre um caso</h3><p>Confronte a expectativa com o resultado e tire uma aplicação.</p></article>
+      <article><h3>Explique um comportamento</h3><p>Abra com uma pergunta conhecida e avance por explicações e exemplos.</p></article>
+    </div>
+  </section>
+  <section id="kit">
+    <h2>Use com a IA que você já tem</h2>
+    <div class="formas">
+      <article><h3>Em qualquer chat</h3><p>Cole o prompt, informe o tema e leve o JSON para o motor.</p><a href="../kit/carrossel-z/PROMPT.md">Abrir o prompt</a></article>
+      <article><h3>No Codex ou Claude Code</h3><p>Instale a skill e peça o carrossel. O agente pode escrever, renderizar e revisar na mesma sessão.</p><a href="https://github.com/inematds/carrossel-z#automatizar-com-uma-skill">Instalar a skill</a></article>
+      <article><h3>No terminal</h3><p>Valide um roteiro salvo e exporte os slides e a legenda com Python e Chromium.</p><a href="https://github.com/inematds/carrossel-z/blob/main/PLAYBOOK.md">Ler o playbook</a></article>
+    </div>
+  </section>
+  <footer>Carrossel Z · <a href="https://inema.club">Grátis no inema.club</a> · <a href="https://github.com/inematds/carrossel-z">Repositório do projeto</a></footer>
+</div>
+</body>
+</html>

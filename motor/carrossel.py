@@ -13,7 +13,15 @@ Tipos de slide (campo "tipo"):
 Imagens: caminho relativo ao JSON, opcional. Sem imagem, o bloco da foto some e o texto ocupa o espaco.
 Renderiza com o Chromium headless (sem API, 100% local).
 """
-import argparse, html, json, re, subprocess, sys, tempfile
+import argparse
+import html
+import json
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 W, H = 1080, 1350
@@ -43,7 +51,10 @@ body{font-family:'Open Sans','Inter','DejaVu Sans',sans-serif;color:#0c0c10}
 .texto{margin-top:58px;font:400 38px/1.42 'Open Sans','DejaVu Sans',sans-serif}
 .texto p{margin-bottom:34px}
 .texto b{font-weight:800}
-.foto{margin:0 46px 46px;height:%dpx;border-radius:22px;background-size:cover;background-position:center top}
+.foto{margin:0 46px 46px;height:400px;border-radius:22px;background-size:cover;background-position:center top}
+.evidencia{flex:none;margin:0 66px 60px;padding:30px 34px;border:2px solid #d6dce8;border-radius:20px;background:#f2f5fa}
+.evidencia h2{font-size:30px;margin-bottom:18px}
+.evidencia .linha{display:grid;grid-template-columns:1fr 2fr;gap:16px;padding:12px 0;border-top:2px solid #d6dce8;font-size:28px}
 .capa{background:#000;color:#fff}
 .capa .fundo{position:absolute;inset:0;background-size:cover;background-position:center}
 .capa .veu{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 38%%,rgba(0,0,0,.92) 72%%,#000 100%%)}
@@ -58,7 +69,20 @@ body{font-family:'Open Sans','Inter','DejaVu Sans',sans-serif;color:#0c0c10}
 .cta .chamada{padding:44px 66px 90px;font:400 36px/1.4 'Open Sans','DejaVu Sans',sans-serif}
 .cta .chamada em{font-style:normal;font-weight:800;color:#FACC15}
 .sem-foto .texto{margin-top:70px}
-""" % (W, H, W, H, 0)
+""" % (W, H, W, H)
+
+# O Chromium avalia o espaço com as fontes realmente disponíveis na máquina.
+CHECAR_LAYOUT = """<script>
+const slide = document.querySelector('.s');
+const area = slide.getBoundingClientRect();
+const blocos = slide.querySelectorAll('.manchete,.titulo,.texto,.evidencia,.frase,.chamada');
+const cortado = slide.scrollHeight > slide.clientHeight || slide.scrollWidth > slide.clientWidth
+  || [...blocos].some(bloco => {
+    const caixa = bloco.getBoundingClientRect();
+    return caixa.left < area.left || caixa.top < area.top || caixa.right > area.right || caixa.bottom > area.bottom;
+  });
+document.body.dataset.layout = cortado ? 'cortado' : 'ok';
+</script>"""
 
 
 def md(txt):
@@ -75,9 +99,9 @@ def uri(base, p):
     if not p:
         return None
     f = (base / p).resolve()
-    if not f.exists():
-        sys.exit("imagem nao encontrada: %s" % f)
-    return f.as_uri()
+    if not f.is_file():
+        raise ValueError("imagem não encontrada: %s" % f)
+    return html.escape(f.as_uri(), quote=True)
 
 
 def perfil(conf, base):
@@ -93,7 +117,10 @@ def slide(sl, conf, base):
     if tipo == "capa":
         m = html.escape(sl["manchete"])
         m = re.sub(r"\*\*(.+?)\*\*", r"<em>\1</em>", m)
-        fundo = '<div class="fundo" style="background-image:url(%s)"></div>' % foto if foto else ""
+        foco = {"esquerda": "left", "centro": "center", "direita": "right"}.get(sl.get("foco", "centro"))
+        if not foco:
+            raise ValueError("'foco' deve ser esquerda, centro ou direita")
+        fundo = '<div class="fundo" style="background-image:url(%s);background-position:%s"></div>' % (foto, foco) if foto else ""
         return '<div class="s capa">%s<div class="veu"></div><div class="manchete">%s</div>%s</div>' % (fundo, m, perfil(conf, base))
     if tipo == "fecho":
         return ('<div class="s escuro fecho"><div class="barra" style="top:0;right:0;width:150px"></div>%s'
@@ -105,22 +132,47 @@ def slide(sl, conf, base):
         return ('<div class="s escuro cta"><div class="barra" style="top:0;right:0;width:150px"></div>%s%s'
                 '<div class="chamada">%s</div><div class="barra" style="bottom:0;left:0;width:220px"></div></div>'
                 % (perfil(conf, base), bloco, md(sl["texto"]).replace("{{", "<em>").replace("}}", "</em>")))
-    # texto
-    classe = "s claro" + ("" if foto else " sem-foto")
-    bloco_foto = '<div class="foto" style="background-image:url(%s);height:400px"></div>' % foto if foto else ""
+    if tipo != "texto":
+        raise ValueError(f"tipo desconhecido: {tipo}")
+    painel = sl.get("evidencia")
+    classe = "s claro" + ("" if foto or painel else " sem-foto")
+    bloco_foto = '<div class="foto" style="background-image:url(%s)"></div>' % foto if foto else ""
+    if painel is not None:
+        if foto or not isinstance(painel, dict):
+            raise ValueError("'evidencia' precisa ser um objeto em slide sem imagem")
+        if not isinstance(painel.get("titulo"), str) or not painel["titulo"].strip():
+            raise ValueError("'evidencia.titulo' precisa ser preenchido")
+        linhas = painel.get("linhas")
+        if not isinstance(linhas, list) or not linhas or any(
+            not isinstance(linha, list) or len(linha) != 2
+            or not all(isinstance(celula, str) and celula.strip() for celula in linha)
+            for linha in linhas
+        ):
+            raise ValueError("'evidencia.linhas' precisa de pares [rótulo, valor] preenchidos")
+        html_linhas = "".join(
+            '<div class="linha"><b>%s</b><span>%s</span></div>' % (html.escape(rotulo), html.escape(valor))
+            for rotulo, valor in linhas
+        )
+        bloco_foto = '<aside class="evidencia"><h2>%s</h2>%s</aside>' % (html.escape(painel["titulo"]), html_linhas)
     return ('<div class="%s">%s<div class="seta"></div><div class="corpo"><div class="titulo">%s</div>'
             '<div class="texto">%s</div></div>%s</div>'
             % (classe, perfil(conf, base), html.escape(sl["titulo"]), paragrafos(sl["texto"]), bloco_foto))
 
 
 def achar_chrome():
-    for c in sorted(CHROME_GLOB.glob("chromium-*/chrome-linux/chrome"), reverse=True):
-        return str(c)
-    for n in ("chromium", "chromium-browser", "google-chrome"):
-        r = subprocess.run(["which", n], capture_output=True, text=True)
-        if r.stdout.strip():
-            return r.stdout.strip()
-    sys.exit("Chromium nao encontrado")
+    layouts = ("chrome-linux*/chrome", "chrome-win*/chrome.exe", "chrome-mac*/*.app/Contents/MacOS/*")
+    for cache in sorted(CHROME_GLOB.glob("chromium-*"), reverse=True):
+        for layout in layouts:
+            for executavel in sorted(cache.glob(layout)):
+                if executavel.name in ("chrome", "chrome.exe", "Chromium", "Google Chrome for Testing") and executavel.is_file():
+                    return str(executavel)
+    for nome in ("chromium", "chromium-browser", "google-chrome", "chrome"):
+        if executavel := shutil.which(nome):
+            return executavel
+    chrome_mac = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    if chrome_mac.is_file():
+        return str(chrome_mac)
+    sys.exit("Chromium não encontrado")
 
 
 def main():
@@ -128,29 +180,82 @@ def main():
     ap.add_argument("spec")
     ap.add_argument("--out", default=None)
     ap.add_argument("--so-html", action="store_true")
+    ap.add_argument("--validar", action="store_true", help="valida o roteiro e a existência dos arquivos de imagem")
     a = ap.parse_args()
     spec_path = Path(a.spec).resolve()
-    spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    base = spec_path.parent
-    out = Path(a.out) if a.out else base.parent / "saida" / spec_path.stem
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        documentos = montar_documentos(spec, spec_path.parent)
+        if a.validar:
+            print(f"Roteiro válido: {len(documentos)} slides.")
+            return
+        out = Path(a.out).resolve() if a.out else spec_path.parent.parent / "saida" / spec_path.stem
+        renderizar(out, documentos, spec.get("legenda", ""), None if a.so_html else achar_chrome())
+    except (OSError, ValueError, subprocess.SubprocessError) as erro:
+        ap.exit(1, f"carrossel-z: {erro}\n")
+
+
+def montar_documentos(spec, base):
+    if not isinstance(spec, dict) or not isinstance(spec.get("slides"), list) or not spec["slides"]:
+        raise ValueError("o roteiro precisa de uma lista 'slides' preenchida")
     conf = spec.get("autor", {})
-    chrome = None if a.so_html else achar_chrome()
-    for i, sl in enumerate(spec["slides"], 1):
-        doc = "<!doctype html><meta charset=utf-8><style>%s</style><body>%s</body>" % (CSS, slide(sl, conf, base))
-        hp = out / ("slide-%02d.html" % i)
-        hp.write_text(doc, encoding="utf-8")
-        if a.so_html:
-            continue
-        png = out / ("slide-%02d.png" % i)
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        "--force-device-scale-factor=1", "--allow-file-access-from-files",
-                        "--window-size=%d,%d" % (W, H), "--screenshot=%s" % png, hp.as_uri()],
-                       capture_output=True, timeout=90)
-        if not png.exists():
-            sys.exit("falhou ao renderizar slide %d" % i)
-        print("ok", png)
-    (out / "legenda.txt").write_text(spec.get("legenda", ""), encoding="utf-8")
+    if not isinstance(conf, dict) or any(
+        not isinstance(conf.get(campo, ""), str) for campo in ("nome", "arroba", "avatar", "foto_autor")
+    ):
+        raise ValueError("'autor' precisa ser um objeto com campos de texto")
+    if not isinstance(spec.get("legenda", ""), str):
+        raise ValueError("'legenda' precisa ser texto")
+    documentos = []
+    for i, item in enumerate(spec["slides"], 1):
+        try:
+            if not isinstance(item, dict):
+                raise ValueError("o slide precisa ser um objeto")
+            tipo = item.get("tipo", "texto")
+            campos = ("manchete",) if tipo == "capa" else ("titulo", "texto") if tipo == "texto" else ("texto",)
+            for campo in campos:
+                valor = item.get(campo)
+                if not isinstance(valor, str) or not valor.strip():
+                    raise ValueError(f"'{campo}' precisa ser texto preenchido")
+            conteudo = slide(item, conf, base)
+        except (KeyError, TypeError, AttributeError, ValueError) as erro:
+            raise ValueError(f"slide {i}: {erro}") from erro
+        documentos.append(f"<!doctype html><meta charset=utf-8><style>{CSS}</style><body>{conteudo}{CHECAR_LAYOUT}</body>")
+    return documentos
+
+
+def renderizar(out, documentos, legenda, chrome):
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".carrossel-", dir=out) as temporario:
+        area = Path(temporario)
+        for i, doc in enumerate(documentos, 1):
+            hp = area / f"slide-{i:02}.html"
+            hp.write_text(doc, encoding="utf-8")
+            if not chrome:
+                continue
+            png = hp.with_suffix(".png")
+            resultado = subprocess.run(
+                [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                 "--force-device-scale-factor=1", "--allow-file-access-from-files", "--dump-dom",
+                 f"--window-size={W},{H}", f"--screenshot={png}", hp.as_uri()],
+                capture_output=True, timeout=90,
+            )
+            if resultado.returncode or not png.is_file():
+                detalhe = resultado.stderr.decode(errors="replace").strip().splitlines()
+                raise ValueError(f"falha ao renderizar o slide {i}" + (f": {detalhe[-1]}" if detalhe else ""))
+            if b'<body data-layout="ok">' not in resultado.stdout:
+                raise ValueError(f"slide {i}: conteúdo cortado ou layout indisponível. Encurte o texto ou divida o slide.")
+            with png.open("rb") as imagem:
+                cabecalho = imagem.read(24)
+            if cabecalho[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" or cabecalho[16:24] != struct.pack(">II", W, H):
+                raise ValueError(f"PNG inválido ou fora de 1080 × 1350 no slide {i}")
+        (area / "legenda.txt").write_text(legenda, encoding="utf-8")
+        for arquivo in area.iterdir():
+            arquivo.replace(out / arquivo.name)
+        extensoes = {"html", "png"} if chrome else {"html"}
+        for arquivo in out.iterdir():
+            antigo = re.fullmatch(r"slide-(\d{2,})\.(html|png)", arquivo.name)
+            if antigo and int(antigo[1]) > len(documentos) and antigo[2] in extensoes and arquivo.is_file():
+                arquivo.unlink()
     print("pronto:", out)
 
 

@@ -1,34 +1,43 @@
-# carrossel-z
+# Carrossel Z
 
-Motor local que transforma um roteiro em JSON num **carrossel 4:5 (1080x1350)** no formato "tese": capa, slides de texto com título e frase final em negrito, fecho escuro e CTA. Sem API, sem modelo: JSON → HTML → Chromium headless → PNG.
+[Guia](https://inematds.github.io/carrossel-z/guia/) · [English](README.en.md) · [Español](README.es.md)
 
-Veja a análise do formato, do layout e do conteúdo do carrossel de referência em [ANALISE.md](ANALISE.md).
+Um kit para transformar um assunto em carrossel editorial 4:5. A capa abre uma pergunta, o roteiro traz os elementos para respondê-la e o fecho entrega a resposta. O motor local lê JSON e exporta PNGs de 1080 × 1350 px e uma legenda.
 
 ## O processo, do início ao fim
 
-1. 🧠 **Tema e chamada** (sessão com o Nei): dor ou desejo de quem lê, em "você". Regra: `inema-design/regras/chamada.md`.
-2. 🧠 **Roteiro em JSON**: copie `exemplos/exemplo-inema.json`. Um slide = uma ideia, título curto, 2 a 3 parágrafos, frase final em **negrito**.
-3. 🧠 **Imagens**: coloque em `exemplos/assets/` (ou ao lado do JSON) e aponte em `"imagem"`. Use só imagem com direito de uso.
-4. ⚙️ **Renderizar**: `python3 motor/carrossel.py meu.json` → `saida/meu/slide-01.png …` e `legenda.txt`.
-5. 🧠 **Conferir** cada PNG (texto cabe, número com fonte, sem erro de grafia).
-6. ⚙️ **Publicar** (git → portal; Telegram INEMA.VIBE pela skill `postar-telegram`; Instagram/TikTok pelo Metricool).
+1. **Escrever com qualquer IA.** Cole o [prompt do kit](kit/carrossel-z/PROMPT.md) no chat, informe o tema e salve o JSON devolvido como `roteiro.json`. Com Codex ou Claude Code, use a skill abaixo para automatizar também a renderização.
+2. **Preparar os visuais.** Se houver imagens, salve-as ao lado do roteiro e use caminhos relativos. O painel `evidencia` incorpora comparações ou registros em texto. O caso incluído de agendamento é identificado como simulação.
+3. **Validar e gerar com o motor.** Rode os dois comandos abaixo a partir da raiz do projeto.
+4. **Conferir antes de publicar.** Leia os PNGs no tamanho do celular, confirme as alegações e revise o enquadramento das artes.
 
-## Tipos de slide
+```sh
+python3 motor/carrossel.py roteiro.json --validar
+python3 motor/carrossel.py roteiro.json --out ./meu-carrossel
+```
 
-| tipo | campos | resultado |
-|---|---|---|
-| `capa` | `manchete` (use `**destaque**`), `imagem` opcional | foto + degradê preto + manchete branca/amarela |
-| `texto` | `titulo`, `texto`, `imagem` opcional | fundo branco, título serifado, foto arredondada na base |
-| `fecho` | `texto` | fundo preto com faixas amarelas |
-| `cta` | `texto` (`{{destaque}}`), `autor.foto_autor` | fundo preto com retrato e chamada |
+**Requisitos:** Python 3.8+ e Chromium ou Chrome para renderizar. O motor também detecta o Chromium instalado pelo Playwright. A validação roda sem navegador. O motor funciona localmente sem API. O chat ou agente que escreve o roteiro é escolhido por você.
 
-`autor`: `nome`, `arroba`, `avatar`, `foto_autor`. `legenda` vira `legenda.txt`.
+## Automatizar com uma skill
 
-## Requisitos
+Com o repositório clonado, rode a linha correspondente ao seu agente a partir da raiz. Reinicie a sessão para carregar a skill.
 
-Python 3 e um Chromium (o do Playwright em `~/.cache/ms-playwright` é achado sozinho). Teste: `python3 motor/carrossel.py exemplos/exemplo-inema.json`.
+```sh
+# Codex
+mkdir -p ~/.agents/skills
+ln -s "$(pwd)/kit/carrossel-z" ~/.agents/skills/carrossel-z
 
-## Limites
+# Claude Code
+mkdir -p ~/.claude/skills
+ln -s "$(pwd)/kit/carrossel-z" ~/.claude/skills/carrossel-z
+```
 
-- O motor não confere fatos. Conteúdo com números ou pessoas reais precisa de fonte.
-- Fontes: usa Playfair/Open Sans/Montserrat se instaladas; senão cai em DejaVu.
+Mantenha o clone nesse local. No Codex, chame `$carrossel-z`. No Claude Code, use `/carrossel-z`. Dê um tema e, se houver, fatos, arquivos e destino. Agentes que executam comandos podem entregar o JSON, os PNGs e a legenda na mesma sessão.
+
+## Rodar o exemplo
+
+```sh
+python3 motor/carrossel.py exemplos/exemplo-inema.json --out ./saida/exemplo-inema
+```
+
+A [simulação do agendamento](exemplos/exemplo-inema.json) mostra uma confirmação no chat, um horário vazio e o resultado que o leitor teria de verificar. Veja os [slides no guia](https://inematds.github.io/carrossel-z/guia/#exemplo). O [playbook](PLAYBOOK.md) cobre o formato dos dados, os três arcos editoriais e a revisão da entrega.
