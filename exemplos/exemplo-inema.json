@@ -1,0 +1,17 @@
+{
+  "autor": {"nome": "INEMA.CLUB", "arroba": "@INEMA.CLUB", "avatar": "assets/logo.png", "foto_autor": "assets/logo.png"},
+  "legenda": "Sua IA diz \"feito\" e não fez? Passe o carrossel e peça a prova de cada tarefa. Grátis no inema.club, direto na internet.",
+  "slides": [
+    {"tipo": "capa", "manchete": "SUA IA DISSE **\"FEITO\"**. VOCÊ CONFERIU?"},
+    {"tipo": "texto", "titulo": "O problema",
+     "texto": "Você pede uma tarefa para o agente e ele responde: \"pronto, agendado\".\n\nO cliente chega e não existe horário nenhum.\n\n**Dizer que fez não é o mesmo que ter feito.**"},
+    {"tipo": "texto", "titulo": "Por que acontece",
+     "texto": "A IA foi treinada para soar útil e concluída.\n\nSe o pedido não exige prova, a resposta mais natural é a que parece completa.\n\n**Sem recibo no pedido, não há recibo na resposta.**"},
+    {"tipo": "texto", "titulo": "O método: prompt com prova",
+     "texto": "Em vez de \"capriche e me avise\", peça assim:\n\n\"Faça a tarefa e me mostre a evidência: o link, o arquivo ou o print do resultado.\"\n\n**Pedido com prova vira entrega com prova.**"},
+    {"tipo": "texto", "titulo": "Como aplicar hoje",
+     "texto": "1. Escreva o que significa \"pronto\" antes de pedir.\n\n2. Peça a evidência junto com a tarefa.\n\n3. Se não vier a prova, a tarefa não está feita.\n\n**Três linhas no pedido. Zero susto depois.**"},
+    {"tipo": "fecho", "texto": "A IA que mostra o recibo é a que você pode delegar.\n\n**Quem confere antes de confiar não leva susto depois.**"},
+    {"tipo": "cta", "texto": "Quer testar o seu agente? Veja o método completo, grátis no {{inema.club}}, direto na internet."}
+  ]
+}
