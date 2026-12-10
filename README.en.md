@@ -10,7 +10,7 @@
 
 Choose an idea and use AI to write a carousel that answers the question on the cover. The kit includes a reusable prompt, a skill for Codex and Claude Code, and a local renderer that exports 1080 × 1350 pixel slides and a caption.
 
-<!-- VIDEO: inserir o link do explicativo quando publicado. -->
+[Video · Watch the Carrossel Z explainer](https://inematds.github.io/carrossel-z/guia/en/#video)
 
 ## The process, from start to finish
 

@@ -38,6 +38,7 @@ textarea{display:block;width:min(100%,74ch);min-height:9rem;resize:vertical;padd
 details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}.foot{border-top:1px solid var(--line);padding:24px 0}
 @media(max-width:850px){.links{display:none}.hero{gap:20px 32px}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:660px){.wrap{width:calc(100% - 32px)}nav{gap:8px;padding:8px 0}.languages{gap:9px}.hero{grid-template-columns:1fr;padding:32px 0}.hero .actions-block{grid-row:2}.cards,.story{grid-template-columns:1fr}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:30px 0}}
+.guia-video{display:block;width:min(100%,860px);aspect-ratio:16/9;background:var(--card);border-radius:14px;margin-bottom:12px}
   </style>
 </head>
 <body>
@@ -145,8 +146,12 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
   </section>
   <section id="video">
     <p class="label">Video</p>
-    <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-    <p>The explainer video for this project is in production. It will appear here once published.</p>
+    <h2>Three ways to tell a story in a carousel</h2>
+    <video class="guia-video" controls playsinline preload="none" poster="../assets/banner-en.jpg" aria-label="Three ways to tell a story in a carousel">
+      <source src="https://github.com/inematds/carrossel-z/releases/download/video-v1.0.0/carrossel-z-en.mp4" type="video/mp4">
+      <track kind="captions" src="../assets/carrossel-z-en.vtt" srclang="en" label="English">
+    </video>
+    <a href="https://github.com/inematds/carrossel-z/releases/download/video-v1.0.0/carrossel-z-en.mp4">Download the video</a>
   </section>
   <section id="prova">
     <p class="label">What was measured</p>

@@ -10,7 +10,7 @@
 
 Você escolhe uma ideia e usa a IA para escrever um carrossel que responde à pergunta da capa. O kit traz um pedido reutilizável, uma skill para Codex e Claude Code e um motor local para exportar slides de 1080 × 1350 pixels e a legenda.
 
-<!-- VIDEO: inserir o link do explicativo quando publicado. -->
+[Vídeo · Assista ao explicativo do Carrossel Z](https://inematds.github.io/carrossel-z/guia/#video)
 
 ## O processo, do início ao fim
 

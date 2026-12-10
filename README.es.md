@@ -10,7 +10,7 @@
 
 Elige una idea y usa la IA para escribir un carrusel que responda a la pregunta de la portada. El kit incluye un pedido reutilizable, una skill para Codex y Claude Code y un motor local que exporta diapositivas de 1080 × 1350 píxeles y el texto de la publicación.
 
-<!-- VIDEO: inserir o link do explicativo quando publicado. -->
+[Video · Mira el video de Carrossel Z](https://inematds.github.io/carrossel-z/guia/es/#video)
 
 ## El proceso, de principio a fin
 
