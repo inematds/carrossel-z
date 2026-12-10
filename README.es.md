@@ -1,6 +1,6 @@
 # Carrossel Z
 
-[![Carrossel Z](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-z/guia/es/)
+[![Carrossel Z](guia/assets/banner-es.jpg)](https://inematds.github.io/carrossel-z/guia/es/)
 
 **[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
