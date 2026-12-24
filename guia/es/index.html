@@ -111,7 +111,26 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
       <article class="card"><h3>2. ¿Qué pasa si el texto es muy largo?</h3><p>Si el contenido desborda el cuadro, el motor indica la diapositiva. Acorta el texto o divide el razonamiento en dos pasos.</p></article>
     </div>
   </section>
-  <section id="precisa">
+  <section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker label">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos. Solo necesitas un chat de IA para escribir el guion: el uso cuenta en el límite de tu plan. Generar las diapositivas en la computadora no cuesta nada. Si vas a suscribirte a una IA, consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Escribe el guion de las diapositivas y el texto de la publicación. Con la skill, también ejecuta el programa y revisa las imágenes. Gasta el límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>Valida el guion y genera las diapositivas en PNG y el texto de la publicación en tu computadora, con Python y Chromium o Chrome. No gasta IA.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Escribir el guion y el texto de la publicación con el pedido listo</td><td data-l="Quién lo hace">🧠 IA de tu chat o agente</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Crear imágenes para las diapositivas en Codex (opcional)</td><td data-l="Quién lo hace">🧠 IA de Codex</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Validar el guion</td><td data-l="Quién lo hace">⚙️ Programa del kit</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Generar las diapositivas y el archivo del texto de la publicación</td><td data-l="Quién lo hace">⚙️ Programa del kit</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Revisar las diapositivas en el teléfono y las afirmaciones antes de publicar</td><td data-l="Quién lo hace">🙋 Tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Pedir varias versiones del guion o crear imágenes con IA gasta más del límite del plan.</p>
+</div></section>
+
+<section id="precisa">
     <p class="label">Antes de instalar</p>
     <h2>Qué necesitas</h2>
     <p>Para escribir basta un chat de IA. Si quieres generar imágenes con el programa del kit, consulta la instalación en el README. Verifica las afirmaciones y lee las diapositivas en un teléfono antes de publicar.</p>

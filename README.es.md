@@ -12,6 +12,13 @@ Elige una idea y usa la IA para escribir un carrusel que responda a la pregunta 
 
 [Video · Mira el video de Carrossel Z](https://inematds.github.io/carrossel-z/guia/es/#video)
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Solo necesitas un chat de IA para escribir el guion: el uso cuenta en el límite de tu plan. Generar las diapositivas en la computadora no cuesta nada. Si vas a suscribirte a una IA, consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Escribe el guion de las diapositivas y el texto de la publicación. Con la skill, también ejecuta el programa y revisa las imágenes. Gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Valida el guion y genera las diapositivas en PNG y el texto de la publicación en tu computadora, con Python y Chromium o Chrome. No gasta IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a convertir un tema en un carrusel que responde a la pregunta de la portada, con un guion, diapositivas listas para revisar y el texto de la publicación. Para eso, recibes lo siguiente:

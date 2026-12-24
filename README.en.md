@@ -12,6 +12,13 @@ Choose an idea and use AI to write a carousel that answers the question on the c
 
 [Video · Watch the Carrossel Z explainer](https://inematds.github.io/carrossel-z/guia/en/#video)
 
+## How much it costs
+
+The guide and the kit are free. You only need an AI chat to write the script: usage counts toward your plan's limit. Generating the slides on your computer costs nothing. If you decide to subscribe to an AI, check the price on the official website.
+
+- **🧠 AI:** Writes the slide script and the caption. With the skill, it also runs the program and checks the images. Uses your plan's limit.
+- **⚙️ Software, no AI:** Validates the script and generates the PNG slides and the caption on your computer, with Python and Chromium or Chrome. Uses no AI.
+
 ## What’s in the kit
 
 This kit helps you turn an idea into a carousel that answers the question on the cover, with a script, slides ready to review, and a caption. Here’s what you get:

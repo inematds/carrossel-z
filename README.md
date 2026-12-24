@@ -12,6 +12,13 @@ Você escolhe uma ideia e usa a IA para escrever um carrossel que responde à pe
 
 [Vídeo · Assista ao explicativo do Carrossel Z](https://inematds.github.io/carrossel-z/guia/#video)
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você só precisa de um chat de IA para escrever o roteiro: o uso conta no limite do seu plano. Gerar os slides no computador não custa nada. Se for assinar uma IA, confira o preço no site oficial.
+
+- **🧠 IA:** Escreve o roteiro dos slides e a legenda. Com a skill, também roda o programa e confere as imagens. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Valida o roteiro e gera os slides em PNG e a legenda no seu computador, com Python e Chromium ou Chrome. Não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para transformar um tema em um carrossel que responde à pergunta da capa, com roteiro, slides prontos para conferir e legenda. Para isso, você recebe:
