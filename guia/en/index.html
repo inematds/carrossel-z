@@ -39,7 +39,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
 @media(max-width:850px){.links{display:none}.hero{gap:20px 32px}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:660px){.wrap{width:calc(100% - 32px)}nav{gap:8px;padding:8px 0}.languages{gap:9px}.hero{grid-template-columns:1fr;padding:32px 0}.hero .actions-block{grid-row:2}.cards,.story{grid-template-columns:1fr}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:30px 0}}
 .guia-video{display:block;width:min(100%,860px);aspect-ratio:16/9;background:var(--card);border-radius:14px;margin-bottom:12px}
-  </style>
+  /* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 <div class="bar">
@@ -66,7 +66,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <figure class="f1"><img src="../assets/hero.jpg" alt="Sample carousel slides in Portuguese: AI confirms the booking, the time slot is empty, and then the event appears on the calendar." width="1200" height="505"><figcaption><a href="#exemplo">Booking confirmed, an empty time slot, then the event. See all 7 sample slides in Portuguese.</a></figcaption></figure>
   </header>
   <section id="resumo">
-    <p class="label">In one sentence</p>
+    <p class="kicker label">What this kit is for</p>
     <h2>From the opening question to the answer</h2>
     <p>Choose an idea and use AI to write a carousel that answers the question on the cover. The kit includes a reusable prompt, a skill for Codex and Claude Code, and a local renderer that exports 1080 × 1350 pixel slides and a caption.</p>
   </section>
@@ -116,8 +116,33 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <h2>What you need</h2>
     <p>To write, use an AI chat. For the program that exports the images, follow the setup instructions in the README. Check the claims and read the slides on a phone before publishing.</p>
   </section>
-  <section id="comecar">
-    <div id="kit"><p class="label">Try it</p>
+  <section id="kit"><div class="wrap">
+<p class="kicker label">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you turn an idea into a carousel that answers the question on the cover, with a script, slides ready to review, and a caption. You get everything in the list below. The kit is free and comes in a single folder. To render the slides, your computer needs Python and either Chrome or Chromium.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Main components</h3>
+<ul class="lista sim">
+<li><div><strong>Reusable AI prompt (in Portuguese)</strong><span>guides the AI in your chat to write the slides and caption based on your topic, audience, and facts.</span></div></li>
+<li><div><strong>Skill for Codex and Claude Code (in Portuguese)</strong><span>shows the agent, which can work with files and run commands, how to write the script, render the slides, and review the result.</span></div></li>
+<li><div><strong>Local renderer</strong><span>exports the script as 1080 × 1350 pixel slides and saves the caption in a text file.</span></div></li>
+<li><div><strong>Automatic checks</strong><span>flags empty fields and missing images in the script and warns you if the text doesn't fit when it renders the slides.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What else is included</h3>
+<ul class="lista sim">
+<li><div><strong>Implementation playbook (in Portuguese)</strong><span>shows you how to set up the kit in a new folder, choose a story structure, and review the finished carousel.</span></div></li>
+<li><div><strong>Sample script</strong><span>includes a fictional AI scheduling scenario and the images it uses so you can test the renderer.</span></div></li>
+<li><div><strong>Finished sample carousel</strong><span>shows the seven slides and caption generated from the sample script so you can compare them with your test results.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar">
+    <div id="pecas-kit"><p class="label">Try it</p>
     <h2>Paste this request into your AI chat</h2></div>
     <p>Replace the topic and audience with your own. Use the full prompt to get a script you can feed into the renderer.</p>
     <textarea id="pedido" aria-label="Paste this request into your AI chat" readonly>Create a 4:5 editorial carousel about [topic] for [audience]. Open with a concrete question. Use each slide to build the answer with one fact, comparison, or explanation. Close by answering the opening question and write a caption. Label any simulated example.</textarea>

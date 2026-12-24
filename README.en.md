@@ -12,6 +12,23 @@ Choose an idea and use AI to write a carousel that answers the question on the c
 
 [Video · Watch the Carrossel Z explainer](https://inematds.github.io/carrossel-z/guia/en/#video)
 
+## What’s in the kit
+
+This kit helps you turn an idea into a carousel that answers the question on the cover, with a script, slides ready to review, and a caption. Here’s what you get:
+
+**Main components**
+
+- **[Reusable AI prompt (in Portuguese)](kit/carrossel-z/PROMPT.md)**: guides the AI in your chat to write the slides and caption based on your topic, audience, and facts.
+- **[Skill for Codex and Claude Code (in Portuguese)](kit/carrossel-z/SKILL.md)**: shows the agent, which can work with files and run commands, how to write the script, render the slides, and review the result.
+- **[Local renderer](motor/carrossel.py)**: exports the script as 1080 × 1350 pixel slides and saves the caption in a text file.
+- **[Automatic checks](motor/carrossel.py)**: flags empty fields and missing images in the script and warns you if the text doesn't fit when it renders the slides.
+
+**What else is included**
+
+- **[Implementation playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to set up the kit in a new folder, choose a story structure, and review the finished carousel.
+- **[Sample script](exemplos/exemplo-inema.json)**: includes a fictional AI scheduling scenario and the images it uses so you can test the renderer.
+- **[Finished sample carousel](saida/exemplo-inema)**: shows the seven slides and caption generated from the sample script so you can compare them with your test results.
+
 ## The process, from start to finish
 
 1. **You and AI** · **Write with any AI.** Paste the [kit prompt](kit/carrossel-z/PROMPT.md) into your chat, provide a topic, and save the returned JSON as `roteiro.json`. In Codex or Claude Code, use the skill below to automate rendering as well.

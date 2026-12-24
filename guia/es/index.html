@@ -39,7 +39,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
 @media(max-width:850px){.links{display:none}.hero{gap:20px 32px}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:660px){.wrap{width:calc(100% - 32px)}nav{gap:8px;padding:8px 0}.languages{gap:9px}.hero{grid-template-columns:1fr;padding:32px 0}.hero .actions-block{grid-row:2}.cards,.story{grid-template-columns:1fr}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:30px 0}}
 .guia-video{display:block;width:min(100%,860px);aspect-ratio:16/9;background:var(--card);border-radius:14px;margin-bottom:12px}
-  </style>
+  /* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 <div class="bar">
@@ -66,7 +66,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <figure class="f1"><img src="../assets/hero.jpg" alt="Diapositivas del ejemplo en portugués: la IA confirma la cita, el horario sigue vacío y luego el evento aparece en la agenda." width="1200" height="505"><figcaption><a href="#exemplo">Confirmación, horario vacío y evento registrado. Mira las 7 diapositivas del ejemplo en portugués.</a></figcaption></figure>
   </header>
   <section id="resumo">
-    <p class="label">En una frase</p>
+    <p class="kicker label">Para qué sirve este kit</p>
     <h2>De la pregunta inicial a la respuesta</h2>
     <p>Elige una idea y usa la IA para escribir un carrusel que responda a la pregunta de la portada. El kit incluye un pedido reutilizable, una skill para Codex y Claude Code y un motor local que exporta diapositivas de 1080 × 1350 píxeles y el texto de la publicación.</p>
   </section>
@@ -116,8 +116,33 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <h2>Qué necesitas</h2>
     <p>Para escribir basta un chat de IA. Si quieres generar imágenes con el programa del kit, consulta la instalación en el README. Verifica las afirmaciones y lee las diapositivas en un teléfono antes de publicar.</p>
   </section>
-  <section id="comecar">
-    <div id="kit"><p class="label">En la práctica</p>
+  <section id="kit"><div class="wrap">
+<p class="kicker label">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a convertir un tema en un carrusel que responde a la pregunta de la portada, con un guion, diapositivas listas para revisar y el texto de la publicación. Para eso, recibes todo lo que está en la lista de abajo. El kit es gratis y está en una sola carpeta. Para generar las imágenes, tu computadora necesita Python y el navegador Chrome o Chromium.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Pedido reutilizable para la IA (en portugués)</strong><span>guía a la IA de tu chat para que escriba las diapositivas y el texto de la publicación a partir de tu tema, tu público y los datos que le des.</span></div></li>
+<li><div><strong>Skill para Codex y Claude Code (en portugués)</strong><span>enseña al agente (una IA que usa archivos y comandos) a escribir el guion, generar las diapositivas y revisar el resultado.</span></div></li>
+<li><div><strong>Motor local para generar las diapositivas</strong><span>convierte el guion en imágenes de 1080 × 1350 píxeles y guarda el texto de la publicación en un archivo de texto.</span></div></li>
+<li><div><strong>Validación automática</strong><span>señala los campos vacíos y las imágenes que faltan en el guion. Al generar las diapositivas, también te avisa si el texto no cabe.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué más incluye</h3>
+<ul class="lista sim">
+<li><div><strong>Playbook de implementación (en portugués)</strong><span>te muestra cómo preparar todo en una carpeta nueva, elegir la estructura narrativa y revisar el resultado final.</span></div></li>
+<li><div><strong>Guion de ejemplo</strong><span>incluye un caso simulado en el que se usa la IA para hacer una reserva, junto con las imágenes del ejemplo, para que puedas probar el motor.</span></div></li>
+<li><div><strong>Carrusel de ejemplo listo</strong><span>muestra las siete diapositivas y el texto de la publicación que se generaron con el guion de ejemplo, para que puedas compararlos con los resultados de tu prueba.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar">
+    <div id="pecas-kit"><p class="label">En la práctica</p>
     <h2>Pega este pedido en tu chat de IA</h2></div>
     <p>Sustituye el tema y el público por los tuyos. Usa el pedido completo para obtener un guion que puedas pasar al motor.</p>
     <textarea id="pedido" aria-label="Pega este pedido en tu chat de IA" readonly>Crea un carrusel editorial 4:5 sobre [tema] para [público]. Abre con una pregunta concreta. Haz que cada diapositiva avance la respuesta con un dato, una comparación o una explicación. Cierra con la respuesta a la pregunta inicial y escribe el texto de la publicación. Identifica cualquier ejemplo simulado.</textarea>

@@ -12,6 +12,23 @@ Você escolhe uma ideia e usa a IA para escrever um carrossel que responde à pe
 
 [Vídeo · Assista ao explicativo do Carrossel Z](https://inematds.github.io/carrossel-z/guia/#video)
 
+## O que vem no kit
+
+Este kit serve para transformar um tema em um carrossel que responde à pergunta da capa, com roteiro, slides prontos para conferir e legenda. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Pedido pronto para a IA](kit/carrossel-z/PROMPT.md)**: orienta a IA do seu chat a escrever os slides e a legenda a partir do seu tema, público e fatos.
+- **[Skill para Codex e Claude Code](kit/carrossel-z/SKILL.md)**: ensina o agente (IA que usa arquivos e comandos) a escrever o roteiro, gerar os slides e conferir o resultado.
+- **[Programa que gera os slides](motor/carrossel.py)**: transforma o roteiro em imagens de 1080 × 1350 pixels e salva a legenda em um arquivo de texto.
+- **[Conferência automática](motor/carrossel.py)**: aponta campo vazio e imagem que falta no roteiro; ao gerar os slides, também avisa se o texto não coube.
+
+**O que vem junto**
+
+- **[Playbook de implementação](PLAYBOOK.md)**: mostra como montar tudo em uma pasta nova, escolher a sequência da história e revisar a entrega.
+- **[Roteiro de exemplo](exemplos/exemplo-inema.json)**: traz um caso simulado de agendamento por IA, com as imagens usadas, para você testar o programa.
+- **[Carrossel de exemplo pronto](saida/exemplo-inema)**: mostra os sete slides e a legenda gerados com o roteiro de exemplo, para comparar com o seu teste.
+
 ## O processo, do início ao fim
 
 1. **Você e a IA** · **Escrever com qualquer IA.** Cole o [prompt do kit](kit/carrossel-z/PROMPT.md) no chat, informe o tema e salve o JSON devolvido como `roteiro.json`. Com Codex ou Claude Code, use a skill abaixo para automatizar também a renderização.

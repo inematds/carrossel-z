@@ -12,6 +12,23 @@ Elige una idea y usa la IA para escribir un carrusel que responda a la pregunta 
 
 [Video · Mira el video de Carrossel Z](https://inematds.github.io/carrossel-z/guia/es/#video)
 
+## Qué incluye el kit
+
+Este kit te ayuda a convertir un tema en un carrusel que responde a la pregunta de la portada, con un guion, diapositivas listas para revisar y el texto de la publicación. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Pedido reutilizable para la IA (en portugués)](kit/carrossel-z/PROMPT.md)**: guía a la IA de tu chat para que escriba las diapositivas y el texto de la publicación a partir de tu tema, tu público y los datos que le des.
+- **[Skill para Codex y Claude Code (en portugués)](kit/carrossel-z/SKILL.md)**: enseña al agente (una IA que usa archivos y comandos) a escribir el guion, generar las diapositivas y revisar el resultado.
+- **[Motor local para generar las diapositivas](motor/carrossel.py)**: convierte el guion en imágenes de 1080 × 1350 píxeles y guarda el texto de la publicación en un archivo de texto.
+- **[Validación automática](motor/carrossel.py)**: señala los campos vacíos y las imágenes que faltan en el guion. Al generar las diapositivas, también te avisa si el texto no cabe.
+
+**Qué más incluye**
+
+- **[Playbook de implementación (en portugués)](PLAYBOOK.md)**: te muestra cómo preparar todo en una carpeta nueva, elegir la estructura narrativa y revisar el resultado final.
+- **[Guion de ejemplo](exemplos/exemplo-inema.json)**: incluye un caso simulado en el que se usa la IA para hacer una reserva, junto con las imágenes del ejemplo, para que puedas probar el motor.
+- **[Carrusel de ejemplo listo](saida/exemplo-inema)**: muestra las siete diapositivas y el texto de la publicación que se generaron con el guion de ejemplo, para que puedas compararlos con los resultados de tu prueba.
+
 ## El proceso, de principio a fin
 
 1. **Tú y la IA** · **Escribe con cualquier IA.** Pega el [prompt del kit](kit/carrossel-z/PROMPT.md) en el chat, indica el tema y guarda el JSON que recibas como `roteiro.json`. Con Codex o Claude Code, usa la skill de abajo para automatizar también el renderizado.

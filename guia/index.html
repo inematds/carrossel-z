@@ -39,7 +39,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
 @media(max-width:850px){.links{display:none}.hero{gap:20px 32px}.slides{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:660px){.wrap{width:calc(100% - 32px)}nav{gap:8px;padding:8px 0}.languages{gap:9px}.hero{grid-template-columns:1fr;padding:32px 0}.hero .actions-block{grid-row:2}.cards,.story{grid-template-columns:1fr}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:30px 0}}
 .guia-video{display:block;width:min(100%,860px);aspect-ratio:16/9;background:var(--card);border-radius:14px;margin-bottom:12px}
-  </style>
+  /* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 <div class="bar">
@@ -66,7 +66,7 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <figure class="f1"><img src="assets/hero.jpg" alt="Slides do carrossel de exemplo: a IA confirma o agendamento, o horário está vazio e depois o evento aparece na agenda." width="1200" height="505"><figcaption><a href="#exemplo">Confirmação, agenda vazia e evento registrado. Veja os 7 slides do exemplo.</a></figcaption></figure>
   </header>
   <section id="resumo">
-    <p class="label">Em uma frase</p>
+    <p class="kicker label">Para que serve este kit</p>
     <h2>Da pergunta da capa à resposta final</h2>
     <p>Você escolhe uma ideia e usa a IA para escrever um carrossel que responde à pergunta da capa. O kit traz um pedido reutilizável, uma skill para Codex e Claude Code e um motor local para exportar slides de 1080 × 1350 pixels e a legenda.</p>
   </section>
@@ -116,8 +116,33 @@ details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}details p
     <h2>O que você precisa</h2>
     <p>Para escrever, basta um chat de IA. Se quiser gerar as imagens com o programa do kit, veja a instalação no README. Confira as afirmações e leia os slides no celular antes de publicar.</p>
   </section>
-  <section id="comecar">
-    <div id="kit"><p class="label">Na prática</p>
+  <section id="kit"><div class="wrap">
+<p class="kicker label">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para transformar um tema em um carrossel que responde à pergunta da capa, com roteiro, slides prontos para conferir e legenda. Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e fica numa pasta só; para gerar as imagens, o computador precisa de Python e do navegador Chrome ou Chromium.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Pedido pronto para a IA</strong><span>orienta a IA do seu chat a escrever os slides e a legenda a partir do seu tema, público e fatos.</span></div></li>
+<li><div><strong>Skill para Codex e Claude Code</strong><span>ensina o agente (IA que usa arquivos e comandos) a escrever o roteiro, gerar os slides e conferir o resultado.</span></div></li>
+<li><div><strong>Programa que gera os slides</strong><span>transforma o roteiro em imagens de 1080 × 1350 pixels e salva a legenda em um arquivo de texto.</span></div></li>
+<li><div><strong>Conferência automática</strong><span>aponta campo vazio e imagem que falta no roteiro; ao gerar os slides, também avisa se o texto não coube.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Playbook de implementação</strong><span>mostra como montar tudo em uma pasta nova, escolher a sequência da história e revisar a entrega.</span></div></li>
+<li><div><strong>Roteiro de exemplo</strong><span>traz um caso simulado de agendamento por IA, com as imagens usadas, para você testar o programa.</span></div></li>
+<li><div><strong>Carrossel de exemplo pronto</strong><span>mostra os sete slides e a legenda gerados com o roteiro de exemplo, para comparar com o seu teste.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar">
+    <div id="pecas-kit"><p class="label">Na prática</p>
     <h2>Cole este pedido na sua IA</h2></div>
     <p>Troque o tema e o público pelos seus. Use o prompt completo se quiser que a IA já devolva um roteiro para o motor.</p>
     <textarea id="pedido" aria-label="Cole este pedido na sua IA" readonly>Crie um carrossel editorial 4:5 sobre [tema] para [público]. Abra com uma pergunta concreta. Faça cada slide avançar a resposta com um fato, uma comparação ou uma explicação. Feche respondendo à pergunta da capa e escreva uma legenda. Identifique qualquer exemplo simulado.</textarea>
